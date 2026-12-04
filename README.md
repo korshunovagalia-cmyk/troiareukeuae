@@ -14,7 +14,7 @@ Static e-commerce site: browse products, add to bag, and send the order as a pre
 - `js/app.js` — filters, product popup, bag, WhatsApp checkout
 - `assets/` — TROI logos (from the Brand Toolkit) and the hero image
 
-Product photos load from the troiareuke.com image CDN.
+Product photos are saved in `assets/products/` (one JPEG per product, named by product id, resized to 1000 px).
 
 ## Run locally
 ```bash
