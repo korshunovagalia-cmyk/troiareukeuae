@@ -39,23 +39,3 @@ if (heroVideo) {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
 }
 
-// Hero footage drifts slightly toward the cursor.
-const heroSection = document.querySelector('.hero');
-if (heroSection && heroVideo &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
-    window.matchMedia('(hover: hover)').matches) {
-  const maxShift = 22, ease = 0.07;
-  let tx = 0, ty = 0, cx = 0, cy = 0;
-  heroSection.addEventListener('mousemove', (e) => {
-    const r = heroSection.getBoundingClientRect();
-    tx = ((e.clientX - r.left) / r.width - 0.5) * 2 * maxShift;
-    ty = ((e.clientY - r.top) / r.height - 0.5) * 2 * maxShift;
-  });
-  heroSection.addEventListener('mouseleave', () => { tx = 0; ty = 0; });
-  const tick = () => {
-    cx += (tx - cx) * ease; cy += (ty - cy) * ease;
-    heroVideo.style.transform = `scale(1.06) translate(${cx.toFixed(2)}px, ${cy.toFixed(2)}px)`;
-    requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}
