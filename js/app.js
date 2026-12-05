@@ -184,7 +184,7 @@
       const { p, v } = lineInfo(i);
       const sub = v.price == null ? "price on request" : fmt(v.price * i.qty);
       if (v.price != null) total += v.price * i.qty;
-      return `${n + 1}. ${p.name} (${v.label}) × ${i.qty} — ${sub}`;
+      return `${n + 1}. ${p.name} (${v.label}) × ${i.qty}: ${sub}`;
     });
     return [
       `Hello ${CONFIG.SHOP_NAME}! I'd like to place an order:`,
