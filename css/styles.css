@@ -182,10 +182,9 @@ button{ font:inherit; cursor:pointer; color:inherit; }
 @media (max-width:1100px){
   .hero__intro{ grid-template-columns:1fr; gap:1.25rem; align-items:start; }
 }
-/* Phones: keep the hero short, title and button only. */
+/* Phones: video runs up behind the header, as on desktop. */
 @media (max-width:700px){
-  .hero{ padding-top:0; }   /* video runs up behind the header, as on desktop */
-  .hero__copy p{ display:none; }
+  .hero{ padding-top:0; }
 }
 
 /* ──────────────────────────  intro  ───────────────────── */
