@@ -160,6 +160,24 @@ button{ font:inherit; cursor:pointer; color:inherit; }
 .hero__mark-word{ flex:none; font-size:clamp(2rem,.5rem + 6vw,5.5rem); font-weight:300; letter-spacing:-.02em; }
 .hero__mark-rule{ flex:1; height:1px; min-width:2rem; background:currentColor; opacity:.75; }
 
+/* Wider screens: text sits on top of the full, uncropped video. */
+@media (min-width:901px){
+  .hero__media::after{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(0deg, rgba(247,243,245,.9) 0%, rgba(247,243,245,.35) 16%, rgba(247,243,245,0) 32%),
+               linear-gradient(90deg, rgba(247,243,245,.55) 0%, rgba(247,243,245,0) 40%);
+  }
+  .hero__body{
+    position:absolute; z-index:2; left:0; right:0; bottom:0;
+    top:var(--header-h, 7rem);
+    display:flex; flex-direction:column; justify-content:flex-end;
+    background:none;
+  }
+  .hero__intro{ display:block; width:clamp(17rem,28vw,24rem); }
+  .hero__title{ margin:0 0 1.25rem; font-size:clamp(2rem,1.2rem + 2.4vw,3.5rem); }
+  .hero__mark{ margin-top:clamp(1.5rem,3vw,2.5rem); }
+}
+/* Phones: the 16:9 clip is too short to hold text, so it follows below. */
 @media (max-width:900px){
   .hero__intro{ grid-template-columns:1fr; gap:1.25rem; align-items:start; }
 }
