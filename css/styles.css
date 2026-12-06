@@ -128,7 +128,7 @@ button{ font:inherit; cursor:pointer; color:inherit; }
 
 .hero{
   position:relative; background:var(--mist);
-  padding-top:var(--header-h, 7rem);
+  padding-top:0;   /* video runs up behind the see-through header on every screen */
 }
 /* Full video, never cropped: the box follows the clip's 16:9 shape. */
 .hero__media{ position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; background:var(--mist); }
@@ -162,7 +162,6 @@ button{ font:inherit; cursor:pointer; color:inherit; }
 
 /* Wider screens: text sits on top of the full, uncropped video. */
 @media (min-width:1101px){
-  .hero{ padding-top:0; }   /* video runs up behind the see-through header */
   .hero__media::after{
     content:''; position:absolute; inset:0; pointer-events:none;
     background:linear-gradient(0deg, rgba(247,243,245,.9) 0%, rgba(247,243,245,.35) 16%, rgba(247,243,245,0) 32%),
@@ -181,10 +180,6 @@ button{ font:inherit; cursor:pointer; color:inherit; }
 /* Phones and small tablets: the 16:9 clip is too short to hold text, so it follows below. */
 @media (max-width:1100px){
   .hero__intro{ grid-template-columns:1fr; gap:1.25rem; align-items:start; }
-}
-/* Phones: video runs up behind the header, as on desktop. */
-@media (max-width:700px){
-  .hero{ padding-top:0; }
 }
 
 /* ──────────────────────────  intro  ───────────────────── */
