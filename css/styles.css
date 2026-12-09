@@ -177,6 +177,11 @@ button{ font:inherit; cursor:pointer; color:inherit; }
   .hero__title{ margin:0 0 1.25rem; font-size:clamp(2rem,1.2rem + 2.4vw,3.5rem); }
   .hero__mark{ margin-top:clamp(1.5rem,3vw,2.5rem); }
 }
+/* Phones: taller video (70% of the screen); the sides of the clip are trimmed to fill it. */
+@media (max-width:700px){
+  .hero__media{ aspect-ratio:auto; height:70svh; }
+  .hero__media video{ object-fit:cover; object-position:56% 50%; }
+}
 /* Phones and small tablets: the 16:9 clip is too short to hold text, so it follows below. */
 @media (max-width:1100px){
   .hero__intro{ grid-template-columns:1fr; gap:1.25rem; align-items:start; }
